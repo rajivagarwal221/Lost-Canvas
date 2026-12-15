@@ -23,7 +23,7 @@ import './birthday.css'
 import './book.css'
 import { Leaf, Turn } from './Paper'
 import { InkCursor } from './cursor'
-import { WorldMark } from './marks'
+import { Atlas, WorldList } from './worlds'
 import { riseTitle } from './motion'
 import { gsap } from 'gsap'
 const Walk = lazy(() => import('./Walk')),
@@ -702,93 +702,11 @@ function App() {
           )}
           {panel === 'Worlds' && (
             <>
-              <div className="atlas">
-                <img
-                  src="/atlas.webp"
-                  alt="The five worlds joined by a thread of gold"
-                />
-                <div className="pins">
-                  {worlds.map((w, i) => (
-                    <button
-                      key={i}
-                      aria-label={'Visit ' + w.name}
-                      disabled={i > save.open}
-                      onClick={() => start(i)}
-                    >
-                      {count(save.won, i) >= 2 ? '✓' : i + 1}
-                    </button>
-                  ))}
-                </div>
-                <div className="album">
-                  <small>Stickers</small>
-                  {worlds.map((w, i) => (
-                    <i
-                      className={count(save.won, i) === 5 ? 'earned' : ''}
-                      key={i}
-                      title={w.name + ' · Win all five games'}
-                    >
-                      <WorldMark world={i} />
-                    </i>
-                  ))}
-                </div>
-              </div>
+              <Atlas save={save} start={start} calm={calm} />
               <div className="directory">
                 <small>✦ {save.colour} colour ✦</small>
                 <h2>Worlds</h2>
-                <div className="map">
-                  {worlds.map((item, i) => {
-                    const done = count(save.won, i),
-                      locked = i > save.open
-                    return (
-                      <button
-                        key={i}
-                        disabled={locked}
-                        onClick={() => start(i)}
-                      >
-                        <span
-                          className="mini"
-                          style={{ filter: done < 2 ? 'grayscale(1)' : 'none' }}
-                        >
-                          <Vignette id={i} />
-                        </span>
-                        <span
-                          className="seal"
-                          style={{
-                            background:
-                              'conic-gradient(' +
-                              item.ink +
-                              ' ' +
-                              Math.min(100, done * 50) +
-                              '%,#cfc3aa 0)',
-                          }}
-                        >
-                          <i>
-                            <WorldMark world={i} />
-                          </i>
-                        </span>
-                        <span>
-                          {item.name}
-                          <small>
-                            {locked
-                              ? 'Restore ' +
-                                worlds[i - 1].name +
-                                ' to reach here'
-                              : item.line}
-                          </small>
-                        </span>
-                        <span className={done === 5 ? 'sticker' : ''}>
-                          {done === 5
-                            ? '★'
-                            : done >= 2
-                              ? '✉'
-                              : locked
-                                ? '◇'
-                                : done + '/2'}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
+                <WorldList save={save} start={start} calm={calm} />
                 {restored === 5 && (
                   <button
                     className="gold"
