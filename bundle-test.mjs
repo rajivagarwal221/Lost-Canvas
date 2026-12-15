@@ -22,7 +22,7 @@ const texts = files(root)
 const secrets = []
 if (process.env.SKETCHBOOK_LOCK) {
   const lock = JSON.parse(process.env.SKETCHBOOK_LOCK)
-  if (/^[0-9a-f]{64}$/.test(lock.digest ?? "")) secrets.push(lock.digest)
+  if (/^[0-9a-f]{64}$/.test(lock.digest ?? '')) secrets.push(lock.digest)
   for (const l of lock.letters ?? [])
     for (const k of ['text', 'photo', 'voice', 'transcript', 'answer'])
       if (l[k] && l[k].length > 8) secrets.push(l[k])
@@ -43,5 +43,9 @@ for (const [file, text] of texts) {
     assert.ok(!text.includes(s), file + ' contains private material')
 }
 console.log(
-  'Bundle privacy passed: ' + texts.length + ' files checked, ' + secrets.length + ' private values',
+  'Bundle privacy passed: ' +
+    texts.length +
+    ' files checked, ' +
+    secrets.length +
+    ' private values',
 )
