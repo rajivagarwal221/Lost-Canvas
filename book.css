@@ -46,9 +46,9 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-  outline: 3px solid #008484;
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px white;
+  box-shadow: 0 0 0 5px rgb(233 184 92 / 0.25);
 }
 .hero,
 .field {
@@ -920,4 +920,8 @@ dialog button:hover:enabled,
 }
 dialog[aria-label='Won'] {
   overflow: hidden;
+}
+dialog:focus,
+dialog:focus-visible {
+  outline: none;
 }

@@ -58,7 +58,12 @@ export function Roam({ save, patch, open, visit, start, calm, gift }: any) {
       t = performance.now(),
       id = 0,
       last = -1,
-      wasMoving = false
+      wasMoving = false,
+      tries = 0
+    if (!Number.isFinite(x) || !Number.isFinite(y)) {
+      x = sites[0].x
+      y = sites[0].y
+    }
     const keys = new Set<string>()
     function down(e: KeyboardEvent) {
       if (e.key.toLowerCase() === 'e' && !e.repeat && !map) {
@@ -108,7 +113,7 @@ export function Roam({ save, patch, open, visit, start, calm, gift }: any) {
     window.addEventListener('blur', stop)
     const held = (a: string, b: string) => Number(keys.has(a) || keys.has(b))
     function frame(now: number) {
-      const dt = Math.min(0.23, (now - t) / 1000)
+      const dt = Math.max(0, Math.min(0.23, (now - t) / 1000))
       t = now
       const view = engine.current
       const side =
@@ -155,12 +160,26 @@ export function Roam({ save, patch, open, visit, start, calm, gift }: any) {
         }
       }
       if (aim && !len) dest.current.shift()
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        x = position.current.x
+        y = position.current.y
+        dest.current = []
+      }
       position.current = { x, y }
       if (wasMoving && !len)
         patch({ campX: x, campY: y, bearing: directionRef.current })
       wasMoving = !!len
       if (view) directionRef.current = view.yaw
-      if (view) view.draw(x, y, dx, dy, !!aim, map, now, dt, marker.current!)
+      if (view && !flat)
+        try {
+          view.draw(x, y, dx, dy, !!aim, map, now, dt, marker.current!)
+          // A valley that has had many visible frames and still shows nothing falls back to the map.
+          if (view.ready || document.hidden || !el.clientWidth) tries = 0
+          else if (++tries > 90) fallback(true)
+        } catch (error) {
+          console.error(error)
+          fallback(true)
+        }
       if (flat) {
         const width = el.clientWidth,
           height = el.clientHeight

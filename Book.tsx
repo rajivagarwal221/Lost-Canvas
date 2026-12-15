@@ -64,6 +64,8 @@ function Page({ close, children, name, calm }: any) {
     const el = ref.current!
     const prior = document.activeElement
     el.showModal()
+    // Start on the page itself, so no button opens with a focus ring.
+    el.focus({ preventScroll: true })
     el.scrollTop = 0
     const tween = gsap.from(
       el,
@@ -89,6 +91,7 @@ function Page({ close, children, name, calm }: any) {
     <dialog
       aria-label={name}
       ref={ref}
+      tabIndex={-1}
       onCancel={(e) => {
         e.preventDefault()
         close()
@@ -402,7 +405,7 @@ function App() {
     )
       return
     return score(
-      panel === 'Closing' ? 5 : Math.max(0, world),
+      panel === 'Closing' || panel === 'Dance' ? 5 : Math.max(0, world),
       panel === 'Candles' ? save.music * 0.16 : save.music,
     )
   }, [save.sound, save.music, world, panel, hidden])
@@ -611,7 +614,7 @@ function App() {
         <Page
           key={panel}
           name={panel}
-          calm={calm || panel === 'Roam'}
+          calm={calm || panel === 'Roam' || panel === 'Dance'}
           close={close}
         >
           {panel === 'Controls' && (
@@ -877,6 +880,7 @@ function App() {
                 'Letters',
                 'Book',
                 'Candles',
+                'Dance',
                 'Wish',
                 'Closing',
               ].includes(panel) && (

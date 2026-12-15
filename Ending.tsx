@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, lazy } from 'react'
 import { copy } from './story'
 import { Roam } from './Roam'
 import { sites } from './country'
 import { Puzzle } from './puzzles'
 import './journey.css'
 import { Candles, Stop } from './birthday'
+const Dance = lazy(() => import('./Dance'))
 
 type Letter = {
   from?: string
@@ -471,9 +472,10 @@ export default function Ending({
     return (
       <>
         <h2>Five wishes</h2>
-        <Candles tone={note} finish={() => open('Wish')} />
+        <Candles tone={note} finish={() => open('Dance')} />
       </>
     )
+  if (panel === 'Dance') return <Dance {...{ gift, open, home, note, calm }} />
   if (panel === 'Wish')
     return (
       <Wish
@@ -511,6 +513,7 @@ export default function Ending({
         </p>
       )}
       <div className="row">
+        <button onClick={() => open('Dance')}>One more dance</button>
         <button onClick={() => open('Letters')}>Read your eight letters</button>
         <button onClick={() => open('Worlds')}>Replay the games</button>
         <button onClick={home}>Return to the title</button>

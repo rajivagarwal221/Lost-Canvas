@@ -162,6 +162,15 @@ export function valley(
   canvas.addEventListener('pointermove', move)
   canvas.addEventListener('pointerup', up)
   canvas.addEventListener('webglcontextlost', lost)
+  // Some GPUs drop the drawing buffer while the tab or window is away.
+  const wake = () => {
+    dirty = true
+    idle = 0
+  }
+  document.addEventListener('visibilitychange', wake)
+  window.addEventListener('focus', wake)
+  window.addEventListener('pageshow', wake)
+  let gone = false
   const resize = new ResizeObserver(() => {
     dirty = true
   })
@@ -180,6 +189,12 @@ export function valley(
     dt: number,
     marker: HTMLElement,
   ) {
+    if (gone) return
+    if (gl.isContextLost()) {
+      gone = true
+      lost()
+      return
+    }
     const moving = !!(dx || dy)
     if (moving || map !== atlas || jump || keys.has('b')) idle = 0
     else idle += dt
@@ -316,6 +331,9 @@ export function valley(
   }
   return {
     draw,
+    get ready() {
+      return !first
+    },
     get yaw() {
       return yaw
     },
@@ -333,6 +351,9 @@ export function valley(
       canvas.removeEventListener('pointermove', move)
       canvas.removeEventListener('pointerup', up)
       canvas.removeEventListener('webglcontextlost', lost)
+      document.removeEventListener('visibilitychange', wake)
+      window.removeEventListener('focus', wake)
+      window.removeEventListener('pageshow', wake)
       const assets = new Set<T.Material | T.BufferGeometry>()
       scene.traverse((o) => {
         if (o instanceof T.Mesh || o instanceof T.Points) {
