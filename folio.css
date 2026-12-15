@@ -412,3 +412,106 @@
   transform: none;
   background: none;
 }
+/* Ink cursor: a gold dot and paint trail drawn above every page. */
+html.ink-cursor,
+html.ink-cursor * {
+  cursor: none !important;
+}
+html.ink-cursor
+  :is(
+    input:not(
+      [type='range'],
+      [type='checkbox'],
+      [type='radio'],
+      [type='button']
+    ),
+    textarea,
+    [contenteditable]
+  ) {
+  cursor: text !important;
+}
+.ink-layer,
+.leaf {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ink-layer {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ink-layer.on {
+  opacity: 1;
+}
+.ink-layer canvas,
+.leaf canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ink-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.15s;
+}
+.ink-layer.text .ink-dot {
+  opacity: 0;
+}
+.ink-dot i,
+.ink-dot b {
+  position: absolute;
+  border-radius: 50%;
+}
+.ink-dot i {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  background: var(--gold-light);
+  box-shadow:
+    0 0 0 1px rgb(44 36 25 / 0.45),
+    0 0 10px rgb(233 184 92 / 0.6);
+  transition: scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ink-dot b {
+  width: 42px;
+  height: 42px;
+  margin: -21px;
+  border: 1.5px solid var(--gold);
+  border-radius: 46% 54% 51% 49% / 55% 45% 55% 45%;
+  box-shadow: inset 0 0 0 1px rgb(44 36 25 / 0.2);
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    scale 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s;
+}
+.ink-layer.hot .ink-dot b {
+  opacity: 0.9;
+  scale: 1;
+  animation: brush 7s linear infinite;
+}
+.ink-layer.hot .ink-dot i {
+  scale: 0.55;
+}
+.ink-layer.press .ink-dot i {
+  scale: 1.7;
+}
+.ink-layer.hot.press .ink-dot b {
+  scale: 0.82;
+}
+@keyframes brush {
+  to {
+    rotate: 1turn;
+  }
+}

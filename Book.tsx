@@ -21,7 +21,8 @@ import '@fontsource/caveat/latin-500.css'
 import './tokens.css'
 import './birthday.css'
 import './book.css'
-import { Trail, Turn } from './Paper'
+import { Leaf, Turn } from './Paper'
+import { InkCursor } from './cursor'
 import { WorldMark } from './marks'
 import { riseTitle } from './motion'
 import { gsap } from 'gsap'
@@ -336,6 +337,14 @@ function App() {
     [game, choose] = useState(0),
     [gain, earn] = useState(0)
   const [site, locate] = useState(-1)
+  // A full-screen leaf turns whenever the cover gives way to a world or back.
+  const [leaf, turnLeaf] = useState<{ key: number; world: number } | null>(null)
+  const shown = useRef(world)
+  useEffect(() => {
+    if (shown.current === world) return
+    shown.current = world
+    if (!calm) turnLeaf((l) => ({ key: (l?.key ?? 0) + 1, world }))
+  }, [world])
   const [walking, explore] = useState(false)
   const [gift, unlock] = useState<any>(),
     [flat, flatten] = useState(false),
@@ -596,7 +605,7 @@ function App() {
           </button>
         </div>
       )}
-      <Trail calm={calm} />
+      <InkCursor calm={calm} />
       {save.blocked && <aside>{copy.storage}</aside>}
       {panel && (
         <Page
@@ -980,6 +989,15 @@ function App() {
             show(false)
             patch({ visited: true })
           }}
+        />
+      )}
+      {leaf && (
+        <Leaf
+          key={leaf.key}
+          title={leaf.world < 0 ? copy.title : worlds[leaf.world].name}
+          chapter={leaf.world}
+          back={leaf.world < 0}
+          done={() => turnLeaf((l) => (l?.key === leaf.key ? null : l))}
         />
       )}
     </main>

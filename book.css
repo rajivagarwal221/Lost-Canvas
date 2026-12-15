@@ -792,14 +792,12 @@ dialog .wishes {
   perspective: 800px;
   z-index: 3;
 }
-.cursor,
 .splatter {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 6;
 }
-.cursor i,
 .splatter i {
   position: absolute;
   width: 7px;
