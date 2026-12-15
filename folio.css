@@ -10,7 +10,12 @@
       rgb(8 28 25 / 0.72) 34%,
       rgb(8 28 25 / 0) 66%
     ),
-    linear-gradient(0deg, rgb(8 28 25 / 0.6), transparent 24% 86%, rgb(8 28 25 / 0.35));
+    linear-gradient(
+      0deg,
+      rgb(8 28 25 / 0.6),
+      transparent 24% 86%,
+      rgb(8 28 25 / 0.35)
+    );
 }
 .imprint {
   font: 500 var(--label-size) var(--ui);
@@ -41,7 +46,20 @@
   line-height: 0.84;
   letter-spacing: -0.035em;
 }
+.front h1 .line {
+  display: block;
+  overflow: hidden;
+  /* Room for descenders and the italic overhang inside the clip. */
+  padding: 0 0.1em 0.1em 0;
+  margin-bottom: -0.1em;
+}
+.front h1 .ch {
+  display: inline-block;
+}
 .front h1 em {
+  /* Solid gold: clipped-gradient text does not paint animated letters. */
+  background: none;
+  -webkit-text-fill-color: currentColor;
   font-weight: 400;
   color: var(--gold-light);
   letter-spacing: -0.035em;
@@ -145,6 +163,43 @@
   .folio-meta {
     display: none;
   }
+  .front .flourish {
+    z-index: 2;
+  }
+}
+/* Opening: the sheet dissolves in ink instead of turning away. */
+.opening {
+  animation: none;
+}
+.opening i {
+  animation: drop 1.2s 2.9s both;
+}
+.opening .ink-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.opening.bleeding i {
+  display: none;
+}
+.opening.bleeding:before {
+  opacity: 0;
+}
+.opening.bleeding .ink-sheet {
+  opacity: 1;
+}
+.opening.bleeding > :not(canvas) {
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.opening.fading {
+  opacity: 0;
+  transition: opacity 0.6s;
 }
 /* Short landscape phones: the butterfly is pinned to the top of this block,
    so the block must stay inside the screen. */
@@ -191,4 +246,169 @@
       opacity: 0;
     }
   }
+}
+
+/* Envelope: tilt, wax cracks, flap swings open, letter slides up. */
+.envelope {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 36px 0 8px;
+  background: none;
+  box-shadow: none;
+  perspective: 900px;
+}
+.envelope .env-pocket {
+  position: relative;
+  width: min(420px, 86%);
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-paper);
+  background: #e6d9c0;
+  box-shadow: 0 14px 34px rgb(77 38 9 / 0.22);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.envelope .env-paper {
+  position: absolute;
+  inset: 5% 6% auto;
+  height: 86%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(#fff9ec 0 22px, #c1c8b759 22px 23px);
+  box-shadow: 0 4px 14px rgb(77 38 9 / 0.18);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.envelope .env-lip {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-paper);
+  background: var(--parchment);
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope .env-flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58%;
+  z-index: 2;
+  background: #efe3cc;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transform: perspective(700px) rotateX(0deg);
+  transition: transform 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.envelope.open .env-flap,
+.envelope.rising .env-flap {
+  transform: perspective(700px) rotateX(180deg);
+}
+.envelope.rising .env-flap {
+  z-index: 0;
+}
+.envelope.rising .env-paper {
+  z-index: 1;
+  transform: translateY(-62%);
+}
+.envelope.rising .env-lip {
+  z-index: 2;
+}
+.envelope .wax,
+.envelope .wax:hover:enabled {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  z-index: 3;
+  width: 72px;
+  height: 72px;
+  min-height: 0;
+  padding: 0;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--wax);
+  box-shadow: 0 4px 0 #7e2822;
+  color: var(--gold-light);
+  font: italic 400 26px var(--display);
+}
+.envelope .wax:disabled {
+  opacity: 1;
+  box-shadow: none;
+  background: none;
+}
+.wax .whole {
+  transition: opacity 0.1s;
+}
+.wax .shard,
+.wax i {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.wax .shard {
+  inset: 0;
+  border-radius: 50%;
+  background: var(--wax);
+}
+.wax .shard:nth-of-type(2) {
+  clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 62%);
+  --fly: 14px -12px;
+  --spin: 24deg;
+}
+.wax .shard:nth-of-type(3) {
+  clip-path: polygon(50% 50%, 100% 62%, 100% 100%, 0 100%, 0 78%);
+  --fly: 2px 18px;
+  --spin: -14deg;
+}
+.wax .shard:nth-of-type(4) {
+  clip-path: polygon(50% 50%, 0 78%, 0 0, 50% 0);
+  --fly: -16px -8px;
+  --spin: -30deg;
+}
+.wax i {
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: var(--wax);
+}
+.wax i:nth-child(even) {
+  background: var(--gold-light);
+}
+.envelope:not(.sealed) .wax .whole {
+  opacity: 0;
+}
+.envelope.cracked .wax .shard {
+  animation: shard 0.42s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+.envelope.cracked .wax i {
+  animation: speck 0.42s ease-out forwards;
+}
+@keyframes shard {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: var(--fly);
+    rotate: var(--spin);
+  }
+}
+@keyframes speck {
+  from {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(20px);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(58px);
+  }
+}
+.envelope:not(.sealed) > p {
+  visibility: hidden;
+}
+/* The butterfly has its own wing nudge; the shared button lift made it
+   drift under the finger between taps. */
+.butterfly:hover:enabled,
+.butterfly:active:enabled {
+  transform: none;
+  background: none;
 }

@@ -25,12 +25,32 @@ function LetterPage({
   item: Letter
   calm: boolean
 }) {
-  const [opened, breakSeal] = useState(false),
+  const [opened, reveal] = useState(false),
+    // sealed → cracked → open → rising, then the letter itself
+    [stage, setStage] = useState<'sealed' | 'cracked' | 'open' | 'rising'>(
+      'sealed',
+    ),
+    envelope = useRef<HTMLDivElement>(null),
     [answered, solve] = useState(!item.question || !item.answer),
     [wrong, warn] = useState(false)
   const [length, write] = useState(0)
   const start = useRef(0),
     text = item.text || 'This page is waiting for a letter.'
+  function breakSeal() {
+    if (stage !== 'sealed') return
+    if (calm) return reveal(true)
+    setStage('cracked')
+  }
+  useEffect(() => {
+    if (stage === 'sealed') return
+    const next = { cracked: 'open', open: 'rising', rising: '' }[stage],
+      wait = { cracked: 420, open: 700, rising: 900 }[stage]
+    const timer = setTimeout(
+      () => (next ? setStage(next as typeof stage) : reveal(true)),
+      wait,
+    )
+    return () => clearTimeout(timer)
+  }, [stage])
   useEffect(() => {
     if (!opened || length >= text.length || calm) return
     const timer = setTimeout(() => write(length + 1), 36)
@@ -58,28 +78,64 @@ function LetterPage({
     )
   if (!opened)
     return (
-      <div className="envelope">
-        <button
-          aria-label="Break seal"
-          onPointerDown={(e) => {
-            start.current = e.clientX
-            e.currentTarget.setPointerCapture(e.pointerId)
-          }}
-          onPointerMove={(e) => {
-            if (e.buttons && Math.abs(e.clientX - start.current) > 35)
-              breakSeal(true)
-          }}
-          onClick={() => breakSeal(true)}
-        >
-          ✦
-        </button>
+      <div
+        ref={envelope}
+        className={'envelope ' + stage}
+        onPointerMove={(e) => {
+          // Tilt toward the pointer, at most 6 degrees.
+          if (calm || e.pointerType !== 'mouse' || stage !== 'sealed') return
+          const r = e.currentTarget.getBoundingClientRect()
+          e.currentTarget.style.setProperty(
+            '--tilt-x',
+            ((e.clientY - r.top) / r.height - 0.5) * -12 + 'deg',
+          )
+          e.currentTarget.style.setProperty(
+            '--tilt-y',
+            ((e.clientX - r.left) / r.width - 0.5) * 12 + 'deg',
+          )
+        }}
+        onPointerLeave={(e) => {
+          e.currentTarget.style.removeProperty('--tilt-x')
+          e.currentTarget.style.removeProperty('--tilt-y')
+        }}
+      >
+        <div className="env-pocket">
+          <div className="env-paper" aria-hidden="true" />
+          <div className="env-lip" aria-hidden="true" />
+          <div className="env-flap" aria-hidden="true" />
+          <button
+            className="wax"
+            aria-label="Break seal"
+            disabled={stage !== 'sealed'}
+            onPointerDown={(e) => {
+              start.current = e.clientX
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }}
+            onPointerMove={(e) => {
+              if (e.buttons && Math.abs(e.clientX - start.current) > 35)
+                breakSeal()
+            }}
+            onClick={breakSeal}
+          >
+            <span className="whole">LC</span>
+            <span className="shard" />
+            <span className="shard" />
+            <span className="shard" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <i
+                key={i}
+                style={{ '--a': i * 30 + 'deg' } as React.CSSProperties}
+              />
+            ))}
+          </button>
+        </div>
         <p>Slide or tap the seal</p>
       </div>
     )
   return (
     <>
       <article className="letter">
-        <button onClick={() => write(text.length)} aria-label={text}>
+        <button autoFocus onClick={() => write(text.length)} aria-label={text}>
           {calm ? text : text.slice(0, length)}
         </button>
         {item.photo && <img alt="A memory from your friend" src={item.photo} />}
