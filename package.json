@@ -1,7 +1,7 @@
 {
-  "name": "first_game",
+  "name": "the-lost-canvas",
   "version": "1.0.0",
-  "description": "",
+  "description": "A playable sketchbook gift: five painted worlds, twenty-five games and eight sealed letters, with Mira and Pip.",
   "main": "index.js",
   "scripts": {
     "test": "node test.mjs",
@@ -14,7 +14,8 @@
     "check": "tsc && node story-test.mjs",
     "test:book": "node lock-test.mjs && node book-test.mjs",
     "test:challenges": "node challenges-test.mjs",
-    "test:recovery": "node recovery-test.mjs"
+    "test:recovery": "node recovery-test.mjs",
+    "test:bundle": "node bundle-test.mjs"
   },
   "keywords": [],
   "author": "",

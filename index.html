@@ -18,9 +18,17 @@
       fetchpriority="high"
     />
     <link rel="icon" href="/mark.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #081c19;
+      }
+    </style>
     <title>The Lost Canvas · Beyond the Sketchbook</title>
     <link rel="apple-touch-icon" href="/apple.png" />
-    <meta name="theme-color" content="#12302A" />
+    <meta name="theme-color" content="#081C19" />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="Follow Mira and Pip through five painted worlds. Solve little puzzles and bring the lost colours back to a magical sketchbook."
@@ -30,14 +38,13 @@
       content="The Lost Canvas · Beyond the Sketchbook"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <link rel="canonical" href="%SITE_URL%/" />
     <meta
       property="og:description"
       content="Five worlds, a runaway drawing and a sketchbook waiting for colour."
     />
-    <meta
-      property="og:image"
-      content="https://the-lost-canvas-eta.vercel.app/share.jpg"
-    />
+    <meta property="og:image" content="%SITE_URL%/share.jpg" />
     <meta
       property="og:image:alt"
       content="Mira and Pip watching lanterns rise above a painted valley."
@@ -45,12 +52,9 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:image"
-      content="https://the-lost-canvas-eta.vercel.app/share.jpg"
-    />
+    <meta name="twitter:image" content="%SITE_URL%/share.jpg" />
   </head>
-  <body style="margin: 0; background: #091413">
+  <body>
     <div id="root"></div>
     <script type="module" src="/Book.tsx"></script>
   </body>

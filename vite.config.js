@@ -47,6 +47,15 @@ function localBook(server) {
     handler(req, res)
   })
 }
+// The public address used in the share card. On Vercel the production
+// hostname is provided at build time; SITE_URL overrides it.
+function siteUrl() {
+  const raw =
+    process.env.SITE_URL ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+    'the-lost-canvas-eta.vercel.app'
+  return (/^https?:\/\//.test(raw) ? raw : 'https://' + raw).replace(/\/+$/, '')
+}
 export default defineConfig(({ mode }) => {
   const birthday = mode === 'birthday'
   const memories =
@@ -82,6 +91,10 @@ export default defineConfig(({ mode }) => {
             })
         },
         configurePreviewServer: localBook,
+      },
+      {
+        name: 'site-url',
+        transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl()),
       },
     ],
     base: './',
