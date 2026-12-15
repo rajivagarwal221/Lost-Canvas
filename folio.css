@@ -1,0 +1,194 @@
+/* Cover in the gilded night folio style. Loaded after edition.css. */
+.hero {
+  background: var(--ink);
+}
+.mist {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(8 28 25 / 0.94) 0%,
+      rgb(8 28 25 / 0.72) 34%,
+      rgb(8 28 25 / 0) 66%
+    ),
+    linear-gradient(0deg, rgb(8 28 25 / 0.6), transparent 24% 86%, rgb(8 28 25 / 0.35));
+}
+.imprint {
+  font: 500 var(--label-size) var(--ui);
+  letter-spacing: var(--label-track);
+  color: var(--parchment);
+}
+.hero header nav .icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(244 235 221 / 0.35);
+}
+.front {
+  left: clamp(20px, 4vw, 56px);
+  width: min(46%, 720px);
+  text-align: left;
+  filter: drop-shadow(0 2px 14px rgb(8 28 25 / 0.35));
+}
+.front .kicker {
+  margin: 0 0 18px;
+  font: 500 clamp(22px, 2vw, 30px) var(--hand);
+  color: var(--gold-light);
+}
+.front h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(56px, min(11.7vw, 17vh), 168px);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+.front h1 em {
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: -0.035em;
+  line-height: 0.84;
+}
+.quill {
+  width: 46%;
+  margin: 10px 0 18px;
+  color: var(--gold);
+}
+.sub {
+  font: 500 var(--label-size) var(--ui);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.front p {
+  margin: 14px 0 32px;
+  max-width: 30ch;
+  font: 400 clamp(17px, 1.35vw, 19px) / 1.6 var(--ui);
+  color: #e8dfcb;
+}
+/* Same size when hovered: a height change re-centres the block under the
+   pointer and makes the button jitter. */
+.begin.gold,
+.begin.gold:hover:enabled {
+  min-height: 56px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  color: var(--ink);
+  font: 600 16px var(--ui);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.35);
+}
+.begin.gold:hover:enabled {
+  background: var(--gold-light);
+  box-shadow: 0 10px 40px rgb(233 184 92 / 0.35);
+}
+.begin:after {
+  display: none;
+}
+.links {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+.links button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgb(244 235 221 / 0.4);
+  border-radius: var(--radius-pill);
+  font: 400 15px var(--ui);
+}
+.links button:hover {
+  border-color: var(--gold-light);
+}
+.links button:after {
+  display: none;
+}
+.links .divider {
+  display: none;
+}
+.folio-meta {
+  position: absolute;
+  left: clamp(20px, 4vw, 56px);
+  bottom: 5%;
+  font: 500 var(--label-size) var(--ui);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.folio-index {
+  font: 500 var(--label-size) var(--ui);
+  letter-spacing: var(--label-track);
+  color: var(--muted);
+  text-shadow: none;
+}
+.front .flourish {
+  justify-content: flex-start;
+}
+.front .flourish:before {
+  display: none;
+}
+.world-mark {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
+@media (orientation: portrait), (max-width: 760px) {
+  .front {
+    width: auto;
+    right: 20px;
+  }
+  .front h1 {
+    font-size: clamp(64px, 21vw, 96px);
+  }
+  .front p {
+    margin: 10px 0 22px;
+  }
+  .folio-meta {
+    display: none;
+  }
+}
+/* Short landscape phones: the butterfly is pinned to the top of this block,
+   so the block must stay inside the screen. */
+@media (max-height: 530px) and (orientation: landscape) {
+  .front .kicker {
+    display: none;
+  }
+  .front {
+    top: 56%;
+  }
+  .front h1 {
+    font-size: 46px;
+  }
+  .quill {
+    margin: 4px 0 8px;
+  }
+  .front p {
+    margin: 4px 0 10px;
+    font-size: 14px;
+  }
+  .begin.gold,
+  .begin.gold:hover:enabled {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+  .links {
+    margin-top: 6px;
+  }
+  .links button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  .folio-meta {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero:not(.waiting) .front {
+    animation: fadeOnly 0.4s both;
+  }
+  @keyframes fadeOnly {
+    from {
+      opacity: 0;
+    }
+  }
+}

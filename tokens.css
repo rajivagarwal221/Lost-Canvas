@@ -1,0 +1,36 @@
+/* The gilded night folio: one ground, one paper, one gold.
+   Each world adds its own sky colour from story.ts as its only accent. */
+:root {
+  color-scheme: dark;
+  --ink: #081c19;
+  --forest: #12302a;
+  --parchment: #f4ebdd;
+  --parchment-ink: #2c2419;
+  --gold: #e9b85c;
+  --gold-light: #f6d58e;
+  --muted: #cfc5ae;
+  --wax: #a0362e;
+  --rule: rgb(244 235 221 / 0.2);
+
+  /* Older names used across book.css and edition.css */
+  --teal: var(--forest);
+  --paper: var(--parchment);
+  --light: var(--gold-light);
+
+  --display: 'Cormorant Garamond', 'Cormorant', 'Iowan Old Style', serif;
+  --hand: Caveat, 'Segoe Print', cursive;
+  --ui: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --label-size: 12px;
+  --label-track: 0.16em;
+  --radius-paper: 4px;
+  --radius-pill: 999px;
+}
+html,
+body {
+  background: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}

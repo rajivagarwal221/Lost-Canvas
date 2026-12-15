@@ -244,7 +244,7 @@ dialog[aria-label='Roam'] {
   min-height: 34px;
 }
 .roam footer button {
-  font-family: Arial, sans-serif;
+  font-family: var(--ui);
 }
 .roam footer {
   min-height: 142px;

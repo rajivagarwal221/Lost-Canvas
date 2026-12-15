@@ -1,15 +1,7 @@
 :root {
-  --ink: #0e1a17;
-  --teal: #12302a;
-  --paper: #f4ebdd;
-  --gold: #e9b85c;
-  --light: #f6d58e;
+  /* Colours, fonts and radii come from tokens.css. */
   --rose: #ac4158;
-  --display: 'Cormorant Garamond', Georgia, serif;
-  --hand: Caveat, cursive;
-  font:
-    16px Inter,
-    sans-serif;
+  font: 16px var(--ui);
   background: var(--teal);
   color: var(--paper);
 }
@@ -400,7 +392,7 @@ input[type='text'] {
   width: 43px;
   height: 43px;
   background: #fff9e9;
-  font: 25px Georgia;
+  font: 25px var(--display);
 }
 .booth {
   height: min(30vh, 270px);
@@ -495,7 +487,7 @@ input[type='text'] {
   border-radius: 10px;
   background: #12302a;
   color: var(--paper);
-  font: 26px Georgia;
+  font: 26px var(--display);
   padding: 5px;
   aspect-ratio: 1.2;
   min-width: 0;

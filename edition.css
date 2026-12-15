@@ -345,7 +345,7 @@ dialog[aria-label='Worlds'][open] {
   color: inherit;
 }
 .album i {
-  font: 22px Georgia;
+  font: 22px var(--display);
   opacity: 0.48;
 }
 .album .earned {
@@ -415,7 +415,7 @@ dialog[aria-label='Book'] .close {
   color: white;
 }
 .list button i {
-  font: 24px Georgia;
+  font: 24px var(--display);
   color: #955822;
 }
 .list button span {
@@ -987,7 +987,7 @@ dialog[aria-label='Game'] {
 }
 dialog[aria-label='Game'] h2:after {
   content: '✦';
-  font: 15px Georgia;
+  font: 15px var(--display);
   display: block;
   width: 130px;
   margin: 13px auto 0;
@@ -1252,7 +1252,7 @@ dialog[aria-label='Game'] p[role='status'] {
   max-height: 125px;
 }
 .reflection {
-  font-family: Georgia, serif;
+  font-family: var(--display);
   font-size: 54px;
 }
 .compass-rose {

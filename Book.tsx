@@ -4,12 +4,18 @@ import { Butterfly, LockedBook } from './lock'
 import { copy, count, key, load, reward, wardrobe, worlds } from './story'
 import { sites } from './country'
 import { input, clear } from './input'
+import '@fontsource/cormorant-garamond/latin-300.css'
+import '@fontsource/cormorant-garamond/latin-400-italic.css'
 import '@fontsource/cormorant-garamond/latin-600.css'
 import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-500.css'
+import '@fontsource/inter/latin-600.css'
 import '@fontsource/caveat/latin-500.css'
+import './tokens.css'
 import './birthday.css'
 import './book.css'
 import { Trail, Turn } from './Paper'
+import { WorldMark } from './marks'
 import { gsap } from 'gsap'
 const Walk = lazy(() => import('./Walk')),
   Challenge = lazy(() => import('./Challenge')),
@@ -91,6 +97,7 @@ import { score, rustle, tone, bark } from './score'
 import { Painting, Vignette } from './Painting'
 import { Opening } from './Opening'
 import './edition.css'
+import './folio.css'
 function Hero({ open, save, patch, note, calm, intro, resume }: any) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -161,6 +168,7 @@ function Hero({ open, save, patch, note, calm, intro, resume }: any) {
             <Icon name="butterfly" />
           </Butterfly>
         </div>
+        <p className="kicker">a sketchbook made for one person —</p>
         <h1 aria-label={copy.title}>
           The Lost
           <br /> <em>Canvas</em>
@@ -202,13 +210,16 @@ function Hero({ open, save, patch, note, calm, intro, resume }: any) {
             <Icon name="map" />
             Worlds
           </button>
-          <span>✦</span>
+          <span className="divider" aria-hidden="true">
+            ✦
+          </span>
           <button onClick={() => open('Wardrobe')}>
             <Icon name="shirt" />
             Wardrobe
           </button>
         </div>
       </section>
+      <div className="folio-meta">8 letters · 5 worlds · 25 games</div>
       <div className="folio-index">
         <span>01</span>
         <div>
