@@ -1,4 +1,11 @@
-import React, { lazy, Suspense, useState, useEffect, useRef } from 'react'
+import React, {
+  lazy,
+  Suspense,
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import { Butterfly, LockedBook } from './lock'
 import { copy, count, key, load, reward, wardrobe, worlds } from './story'
@@ -16,6 +23,7 @@ import './birthday.css'
 import './book.css'
 import { Trail, Turn } from './Paper'
 import { WorldMark } from './marks'
+import { riseTitle } from './motion'
 import { gsap } from 'gsap'
 const Walk = lazy(() => import('./Walk')),
   Challenge = lazy(() => import('./Challenge')),
@@ -98,8 +106,30 @@ import { Painting, Vignette } from './Painting'
 import { Opening } from './Opening'
 import './edition.css'
 import './folio.css'
+// One line of the cover title, split into characters that rise out of a
+// clipped line. Screen readers use the heading's aria-label instead.
+function Line({ text, gilded }: { text: string; gilded?: boolean }) {
+  const chars = Array.from(text, (c, i) => (
+    <span className="ch" key={i}>
+      {c === ' ' ? '\u00a0' : c}
+    </span>
+  ))
+  return (
+    <span className="line" aria-hidden="true">
+      {gilded ? <em>{chars}</em> : chars}
+    </span>
+  )
+}
 function Hero({ open, save, patch, note, calm, intro, resume }: any) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLDivElement>(null),
+    title = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    if (intro || calm || !title.current) return
+    const tl = riseTitle(title.current)
+    return () => {
+      tl.kill()
+    }
+  }, [intro, calm])
   useEffect(() => {
     if (calm) return
     function tilt(e: DeviceOrientationEvent) {
@@ -169,9 +199,9 @@ function Hero({ open, save, patch, note, calm, intro, resume }: any) {
           </Butterfly>
         </div>
         <p className="kicker">a sketchbook made for one person —</p>
-        <h1 aria-label={copy.title}>
-          The Lost
-          <br /> <em>Canvas</em>
+        <h1 aria-label={copy.title} ref={title}>
+          <Line text="The Lost" />
+          <Line text="Canvas" gilded />
         </h1>
         <svg className="quill" viewBox="0 0 390 27" aria-hidden="true">
           <path
