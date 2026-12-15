@@ -688,7 +688,7 @@ function App() {
                       key={i}
                       title={w.name + ' · Win all five games'}
                     >
-                      {w.symbols[0]}
+                      <WorldMark world={i} />
                     </i>
                   ))}
                 </div>
@@ -723,7 +723,9 @@ function App() {
                               '%,#cfc3aa 0)',
                           }}
                         >
-                          <i>{item.symbols[0]}</i>
+                          <i>
+                            <WorldMark world={i} />
+                          </i>
                         </span>
                         <span>
                           {item.name}
