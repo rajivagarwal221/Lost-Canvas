@@ -1,6 +1,13 @@
 import { useRef, useEffect } from 'react'
 import { copy } from './story'
 import { rustle } from './score'
+import { inkBleed } from './motion'
+
+// Timeline in ms: the drawing traces, a gold drop falls and spreads, then
+// the sheet dissolves outward from the glowing book in the painting.
+const TRACE = 3400,
+  BLEED_AT = 3900,
+  BLEED = 1300
 export function Opening({
   skip,
   volume,
@@ -18,7 +25,7 @@ export function Opening({
     marks.forEach((path) => under.append(path.cloneNode(true)))
     svg.prepend(under)
     const lengths = Array.from(marks, (p) => p.getTotalLength())
-    const scale = 4900 / lengths.reduce((a, b) => a + b, 0)
+    const scale = TRACE / lengths.reduce((a, b) => a + b, 0)
     let elapsed = 0
     marks.forEach((p, i) => {
       const n = lengths[i]
@@ -30,16 +37,38 @@ export function Opening({
       })
       elapsed += n * scale
     })
-    const sounds = Array.from({ length: 7 }, (_, i) =>
+    const sounds = Array.from({ length: 5 }, (_, i) =>
       setTimeout(() => rustle(volume, true), i * 675),
     )
+    const el = sheet.current!
+    const bleed = setTimeout(async () => {
+      // The colour seeps from the book: right of centre on wide screens,
+      // above the sheet on tall ones.
+      const tall = innerHeight > innerWidth
+      const ok = await inkBleed(
+        el.querySelector('canvas')!,
+        {
+          x: innerWidth * (tall ? 0.5 : 0.64),
+          y: innerHeight * (tall ? 0.3 : 0.52),
+        },
+        BLEED,
+        () => el.classList.add('bleeding'),
+      )
+      if (!ok) {
+        el.classList.add('fading')
+        await new Promise((r) => setTimeout(r, 600))
+      }
+      if (el.isConnected) skip()
+    }, BLEED_AT)
     return () => {
       under.remove()
       sounds.forEach(clearTimeout)
+      clearTimeout(bleed)
     }
   }, [])
   return (
     <div ref={sheet} className="opening">
+      <canvas className="ink-sheet" aria-hidden="true" />
       <small>The Lost Canvas</small>
       <svg
         viewBox="0 0 520 310"
