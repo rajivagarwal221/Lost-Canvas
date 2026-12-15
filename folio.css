@@ -149,6 +149,37 @@
   height: 1em;
   vertical-align: -0.12em;
 }
+/* Landscape screens: the cover text lives between the header and the
+   stats line, so it can never ride up into one or down onto the other. */
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 531px) {
+  .front {
+    top: clamp(92px, 12vh, 132px);
+    bottom: calc(5% + 34px);
+    transform: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    align-items: flex-start;
+  }
+}
+@media (orientation: landscape) and (min-width: 761px) and (min-height: 531px) and (max-height: 860px) {
+  .front h1 {
+    font-size: min(9.6vw, 12.2vh);
+  }
+  .front .kicker {
+    margin-bottom: 1vh;
+    font-size: clamp(20px, 2.8vh, 26px);
+  }
+  .front .quill {
+    margin: 1.2vh 0;
+  }
+  .front p {
+    margin: 1.2vh 0 2.2vh;
+  }
+  .front .links {
+    margin-top: 1.2vh;
+  }
+}
 @media (orientation: portrait), (max-width: 760px) {
   .front {
     width: auto;
